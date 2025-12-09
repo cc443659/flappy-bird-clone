@@ -4,18 +4,16 @@
 
 body {
     background-color: black;
-    font-family: 'Outfit';
+    font-family: 'Jersey 15';
     color: aliceblue;
 }
 
 h1 {
-    text-shadow: grey 2px 2px;
     text-align: center;
     margin-top: 1em;
     margin-bottom: -0.25em;
     font-size: 6vh;
-    animation: both bounce 3s ;
-    -webkit-animation: both bounce 3s infinite;
+    animation: both bounce 3s infinite;
 }
 
 @keyframes bounce {
@@ -54,9 +52,6 @@ div:has(#gameViewport) {
     background-size: cover;
 }
 
-<<<<<<< Updated upstream
-/* commit for previous history deletion */
-=======
 #pressPlay {
     text-align: center;
     font-size:16px;
@@ -65,4 +60,3 @@ div:has(#gameViewport) {
     margin: -2px;
     display: block;
 }
->>>>>>> Stashed changes
