@@ -1,3 +1,5 @@
+const pressPlayBtn = document.getElementById("pressPlay");
+
 // game viewport config
 const gameViewport = document.getElementById("gameViewport");
 gameViewport.width = 1000
@@ -21,7 +23,7 @@ const pigeon = {
     scale: 0.85,
     x: 125,
     y: (gameViewport.height / 2) - 85,
-    velocity: 0.8,
+    velocity: 0.68,
     gravity: 1.5,
     lift: 24,
 }
@@ -31,8 +33,6 @@ pigeonImg.src = 'assets/pigeon.webp';
 function randomInt(min, max) {
     return Math.random() * (max - min) + min;
 }
-
-
 
 function drawPigeon() {
     ctx.drawImage(pigeonImg, pigeon.x, pigeon.y);
@@ -98,21 +98,26 @@ function pigeonAnim() {
 
 
 function pressPlay() {
-    document.getElementById('pressPlay').style = 'display: none;';
-    document.getElementById("gameViewport").removeEventListener("click", pressPlay);
+    pressPlayBtn.style = 'display: none;';
+    pressPlayBtn.removeEventListener("click", pressPlay);
     gameLoop();
 }
 
 function gameLoop() {
     let yVelocity = 0;
     function gravity() {
-        if (yVelocity >= -20) {
+        // looks out for click
+        document.getElementById("gameViewport").addEventListener("click", () => {
+            yVelocity = 17.5;
+        });
+        // limits falling speed
+        if (yVelocity >= -22.5) {
             yVelocity -= pigeon.velocity;
         }
+        // makes the pigeon fall
         pigeon.y -= yVelocity;
-        document.getElementById("gameViewport").addEventListener("click", () => {
-            yVelocity = 18;
-        });
+
+        // detects collision against borders of game viewport
         if (pigeon.y - pigeon.scale <= 0 || pigeon.y - pigeon.scale >= gameViewport.height) {
             clearInterval(loop)
             ctx.clearRect(gameViewport.width, gameViewport.height, gameViewport.width, gameViewport.height)
@@ -129,9 +134,9 @@ function gameLoop() {
 function preGame() {
     bgScroll()
     pigeonAnim()
-    pigeon.y = (gameViewport.height / 2) - 85,
-    document.getElementById('pressPlay').style = "display: block;";
-    document.getElementById("gameViewport").addEventListener("click", pressPlay)
+    pigeon.y = (gameViewport.height / 2) - 85;
+    pressPlayBtn.style = "display: flex;";
+    pressPlayBtn.addEventListener("click", pressPlay)
 }
 
 // main program
